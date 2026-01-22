@@ -13,6 +13,8 @@ import { ChangeDetectorRef } from '@angular/core';
 export class Activity implements OnInit{
 
   activities: any[] =[];
+  message: string="wElCoMe vIShaL";
+  amount: number=500;
 
   constructor(private http: HttpClient,
   private cdr: ChangeDetectorRef) {}

@@ -1,17 +1,32 @@
-<div>
+<div style="text-align: center; ">
+
+  <div style="text-align: center;">
+    <h1>{{ message | titlecase }}</h1>      <!-- convert message to camelcase -->
+    <h2>{{ amount | currency:'USD' }}</h2>      <!-- convert amount to USD -->
+
+    <h3>** Showcasing message in CamelCase and amount in USD using Pipes in Angular **</h3>
+  </div>
+
+  <!-- get all activities as json using pipes in angular -->
+  <div style="background-color: greenyellow;">
+      <p>{{ activities | json }}</p>  <!-- convert activities array to json using pipes in angular-->
+  </div>
+
   <h2>Activity Table</h2>
 
-  <table border="1">
+  <table border="1" style="margin-left: auto; margin-right:auto;">
     <tr>
       <th>Id</th>
       <th>Title</th>
       <th>Description</th>
+      <th>StartDateAndTime</th>
       <th>Status</th>
     </tr>    
       <tr *ngFor="let activity of activities">
         <td>{{ activity.id }}</td>
-        <td>{{ activity.title }}</td>
+        <td>{{ activity.title | uppercase}}</td>      <!-- convert title to uppercase letters using angular pipes -->
         <td>{{ activity.description }}</td>
+        <td>{{ activity.startTime | date:'short'}}</td>     <!-- convert dateAndTimeZone to date,time , use date:'shortTime' for time and date:'shortDate' for only date-->
         <td>
           <div [ngSwitch]="activity.status">
             <span *ngSwitchCase="0">Not Completed</span>
