@@ -1,0 +1,21 @@
+<div>
+  <h2>Activity Table</h2>
+
+  <table border="1" cellspacing="0" cellpadding="5">
+    <tr>
+      <th>Id</th>
+      <th>Title</th>
+      <th>Description</th>
+      <th>Status</th>
+    </tr>
+
+    @for (activity of activities; track activity.id) {
+      <tr>
+        <td>{{ activity.id }}</td>
+        <td>{{ activity.title }}</td>
+        <td>{{ activity.description }}</td>
+        <td>{{ activity.status }}</td>
+      </tr>
+    }
+  </table>
+</div>
