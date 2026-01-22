@@ -1,21 +1,24 @@
 <div>
   <h2>Activity Table</h2>
 
-  <table border="1" cellspacing="0" cellpadding="5">
+  <table border="1">
     <tr>
       <th>Id</th>
       <th>Title</th>
       <th>Description</th>
       <th>Status</th>
-    </tr>
-
-    @for (activity of activities; track activity.id) {
-      <tr>
+    </tr>    
+      <tr *ngFor="let activity of activities">
         <td>{{ activity.id }}</td>
         <td>{{ activity.title }}</td>
         <td>{{ activity.description }}</td>
-        <td>{{ activity.status }}</td>
+        <td>
+          <div [ngSwitch]="activity.status">
+            <span *ngSwitchCase="0">Not Completed</span>
+            <span *ngSwitchCase="1">Completed</span>
+            <span *ngSwitchDefault>NA</span>
+          </div>
+        </td>
       </tr>
-    }
   </table>
 </div>
